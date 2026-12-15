@@ -2,6 +2,8 @@
 
 1S whoop-class all-in-one, 25.5 mm three-ear mounting pattern, 26.4 mm body: RP2354A flight controller running Betaflight, four EFM8BB51 ESC channels with twelve AGM210MAP half-bridges, an ExpressLRS 2.4 GHz receiver (ESP32-PICO-V3 and SX1281) and an analog VTX (RTC6705 and SE5004L) with a PIO framebuffer OSD. Every rail is derived from one cell; it is not a 2S board.
 
+Incutec team agents: read `~/Incutec/AGENTS.md` (or `$INCUTEC_WORKSPACE/AGENTS.md`) first.
+
 ## Architecture
 
 Sheets (root `OpenAIO-Whoop.kicad_sch`): `power`, four instances of `esc_channel` (ESC1 to ESC4), `rp2350a` (the RP2354A), `imu`, `blackbox`, `osd`, `rx_esp32_sx1281` (RX), `vtx`, `led`, `pads`.
