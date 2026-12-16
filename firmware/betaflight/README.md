@@ -51,8 +51,8 @@ Keep all four target files together; `config.c` is required for the defaults.
 
 For an ICM-42688-P population, add `-DOPENAIO_IMU_ICM42688P` only after fitting
 its specified bypass parts and establishing its sensor orientation. This
-selects its driver and GPIO13 clock input. The BMI270 build is the validated
-compilation profile.
+selects its driver and GPIO13 clock input. The BMI270 build is the compiled
+profile.
 
 ## Video profiles
 
