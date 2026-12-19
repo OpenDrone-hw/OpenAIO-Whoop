@@ -17,7 +17,7 @@ the same mounting pattern.
 
 ## Why
 
-Whoops are where an AIO is not a convenience but the only option: there is no room for a stack and no weight budget for connectors. 2S and up is OpenAIO's range, so what is left for a second board is 1S, where the power tree starts from a single cell and everything above battery voltage has to be boosted.
+Whoops are where an AIO is not a convenience but the only option: there is no room for a stack and no weight budget for connectors. OpenAIO covers 3S to 6S, so what is left for a second board is 1S, where the power tree starts from a single cell and everything above battery voltage has to be boosted.
 
 Analog is the reason this board is separate rather than a variant. A 1S whoop is the last class still flying analog in volume, and an onboard VTX is what makes the board worth building instead of pointing people at a digital AIO with an HD port.
 
