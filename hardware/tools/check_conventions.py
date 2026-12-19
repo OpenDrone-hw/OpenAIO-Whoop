@@ -64,7 +64,7 @@ README_ALPHA = ["Specifications", "In the line", "Contributing", "License"]
 AGENTS_ORDER = ["Architecture", "Power", "Key parts", "Connectors and I/O", "Layout rules",
                 "Firmware", "Repo", "Parts and datasheets", "Environment", "Rules",
                 "Revisions", "By task"]
-BOARD_RULES_LINK = "https://github.com/OpenDrone-hw/hardware-template/blob/main/AGENTS.md#board-rules"
+BOARD_RULES_LINK = "https://github.com/OpenDrone-hw/.github/blob/main/CONTRIBUTING.md#board-rules"
 
 results = []
 
@@ -705,7 +705,7 @@ def check_docs(prj, stage):
         extra = [h for h in found if h not in AGENTS_ORDER]
         if extra:
             report("warn", "D3", f"AGENTS.md sections not in the template: {extra}")
-        verdict("D3", "AGENTS.md Rules section links the template's Board rules",
+        verdict("D3", "AGENTS.md Rules section links the org Board rules",
                 [] if BOARD_RULES_LINK in text else [f"no link to {BOARD_RULES_LINK}"])
 
 

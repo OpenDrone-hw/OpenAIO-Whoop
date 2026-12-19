@@ -2,8 +2,6 @@
 
 1S whoop-class all-in-one, 25.5 mm three-ear mounting pattern, 26.4 mm body: RP2354A flight controller running Betaflight, four EFM8BB51 ESC channels with twelve AGM210MAP half-bridges, an ExpressLRS 2.4 GHz receiver (ESP32-PICO-V3 and SX1281) and an analog VTX (RTC6705 and SE5004L) with a PIO framebuffer OSD. Every rail is derived from one cell; it is not a 2S board.
 
-Incutec team agents: read `~/Incutec/AGENTS.md` (or `$INCUTEC_WORKSPACE/AGENTS.md`) first.
-
 ## Architecture
 
 Sheets (root `OpenAIO-Whoop.kicad_sch`): `power`, four instances of `esc_channel` (ESC1 to ESC4), `rp2350a` (the RP2354A), `imu`, `blackbox`, `osd`, `rx_esp32_sx1281` (RX), `vtx`, `led`, `pads`.
@@ -136,7 +134,7 @@ Board scripts live in `hardware/tools/`; run them with `KPY`, KiCad closed for a
 
 ## Rules
 
-The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy of the [hardware-template](https://github.com/OpenDrone-hw/hardware-template/blob/main/AGENTS.md#board-rules) section. Only what differs for this board is listed here.
+The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CONTRIBUTING.md#board-rules) apply. Only what differs for this board is listed here.
 
 ## Revisions
 
@@ -148,32 +146,3 @@ The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy
 
 - Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenAIO-Whoop.kicad_pcb --outdir images`, KiCad closed, submodule initialised.
 - Check lineup conventions: `$KPY hardware/tools/check_conventions.py --stage planned`.
-
-## Board rules
-
-The same in every board repository, checked in CI. Edit only in
-[hardware-template](https://github.com/OpenDrone-hw/hardware-template/blob/main/AGENTS.md#board-rules).
-
-- **Never text-edit** `.kicad_sch`, `.kicad_pcb` or `.kicad_dru`. Use KiCad or
-  the pcbnew API. kicad-skip loses KiCad 10 content: use a full S-expression
-  parser, `kicad-cli sch upgrade --force`, then an ERC and netlist diff.
-- **Close KiCad** before a script writes: it overwrites files on save and
-  reads the library tables only at start.
-- **Agents edit metadata only** (part numbers, datasheet links, text
-  variables). They never change nets, wiring, routing, placement, footprints
-  or a value that changes the circuit: a person does that by hand.
-- **One person holds a layout at a time.** KiCad files do not merge: claim it
-  on Discord first.
-- **Run ERC and DRC** before every pull request, DRC with
-  `--schematic-parity --refill-zones`. A new finding type or a higher count
-  needs review before merge.
-- **Project-local libraries only.** Place parts from `hardware/KiCad-Library`
-  first (`PARTS-USED.md`), else import into `hardware/lib` with
-  `<hardware-tooling>/hardware/kicad/import_part.py`, never raw `easyeda2kicad` output. A library update is its own reviewed commit, then DRC.
-- **No suppliers, prices or quotes** in a repository.
-
-On macOS `kicad-cli` is in `/Applications/KiCad/KiCad.app/Contents/MacOS/` and
-`KPY`, KiCad's Python, is
-`/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3`.
-`<hardware-tooling>` is a checkout of Incutec hardware tooling.
-Full guide: [CONTRIBUTING](https://github.com/OpenDrone-hw/.github/blob/main/CONTRIBUTING.md).
