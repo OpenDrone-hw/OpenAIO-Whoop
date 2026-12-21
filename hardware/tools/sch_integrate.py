@@ -23,6 +23,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import opendrone_tools  # noqa: E402,F401  (puts OpenDrone-Tools kicad/ on sys.path)
 import sch_build as sb  # noqa: E402
 from sch_build import S, Atom, find, findall  # noqa: E402
 
