@@ -6,10 +6,10 @@
 # marker byte-identical across repos. Board-specific rules go
 # below the marker, never in the middle.
 #
-# This file holds CUSTOM rules only. The fab numbers that gate a JLCPCB order
-# live in the project file under board.design_settings.rules, and come from
-# Board Setup > Import Settings from Another Board, pointed at
-# kicad/templates/OpenDrone-6L. The line standard is:
+# This file holds CUSTOM rules only. The fab capability numbers live in the
+# project file under board.design_settings.rules, and come from
+# Board Setup > Import Settings from Another Board, pointed at the
+# OpenDrone 6-layer template board. The line standard is:
 #
 #   clearance 0.09   track 0.09   via 0.35 / 0.20 drill
 #   annular 0.075    hole-to-hole 0.20        edge clearance 0.20
@@ -23,16 +23,16 @@
 
 # --- board-specific rules below this line ------------------------------------
 #
-# OpenAIO-Whoop board rules (research/DESIGN-SPEC.md 7, 8.1, 8.4, 10, 11; D6, D7, D21), converted to the
+# OpenAIO-Whoop board rules (design spec 7, 8.1, 8.4, 10, 11; D6, D7, D21), converted to the
 # 8-layer HDI 1+6+1 stackup (1.0 mm). Numbers that gate the fab live in the
 # .kicad_pro (clearance 0.09, track 0.09, via 0.35 / 0.15, annular 0.075, through hole 0.15, hole to
 # hole 0.20, hole clearance 0.18, copper to edge 0.20, silk text 0.8 / 0.13); the rules below are what this
-# board needs on top of them, from the NextPCB published limits (HDI, nextpcb.com/pcb-capabilities,
-# /advanced-pcb-capabilities). D21: every deliberate break of a conservative rule
+# board needs on top of them, from the fab's published HDI capability
+# limits. D21: every deliberate break of a conservative rule
 # is a rule named 'D21 <name>' with its reason. Exception: copper_edge_clearance is ignored in the .kicad_pro
 # until the outline is final (owner, 2026-10-14).
 
-# NextPCB 8L HDI 1+6+1: laser L1-L2 and L8-L7, buried L2-L7, no mechanical blind vias (another press cycle).
+# Fab 8L HDI 1+6+1: laser L1-L2 and L8-L7, buried L2-L7, no mechanical blind vias (another press cycle).
 (rule "HDI 1+6+1: no mechanical blind vias"
   (severity warning)
   (constraint disallow blind_via))
@@ -45,23 +45,23 @@
   (constraint disallow buried_via)
   (condition "!(A.Layer_Top == 'In1.Cu' && A.Layer_Bottom == 'In6.Cu')"))
 
-# NextPCB laser 0.075-0.15, AR <= 1:1 in 0.077 mm 1080: 0.10 to 0.125.
+# Fab laser 0.075-0.15, AR <= 1:1 in 0.077 mm 1080: 0.10 to 0.125.
 (rule "HDI microvia: laser hole 0.10 to 0.125"
   (constraint hole_size (min 0.10mm) (max 0.125mm))
   (condition "A.Via_Type == 'Micro'"))
 
-# NextPCB capture pad >= 8 mil, registration +-2 mil.
+# Fab capture pad >= 8 mil, registration +-2 mil.
 (rule "HDI microvia: land 0.25, ring 0.075"
   (constraint via_diameter (min 0.25mm))
   (constraint annular_width (min 0.075mm))
   (condition "A.Via_Type == 'Micro'"))
 
-# NextPCB annular ring 3.5 mil at 1 oz for mechanical holes.
+# Fab annular ring 3.5 mil at 1 oz for mechanical holes.
 (rule "HDI buried via: ring 0.09"
   (constraint annular_width (min 0.09mm))
   (condition "A.Via_Type == 'Buried'"))
 
-# NextPCB 12 mil hole to hole between different nets; same-net via arrays stay at 0.20.
+# Fab 12 mil hole to hole between different nets; same-net via arrays stay at 0.20.
 (rule "hole to hole, different nets 0.30"
   (constraint hole_to_hole (min 0.30mm))
   (condition "A.Net != B.Net"))
@@ -71,7 +71,7 @@
   (condition "A.Net == B.Net && A.Type == 'Via' && B.Type == 'Via'"))
 
 # Stacked or staggered: a microvia may sit centred on a same-net buried via (owner 2026-10-13,
-# NextPCB prices this as HDI II / Rank 2). KiCad reports the stack as holes_co_located, set to
+# Fab prices this as HDI II / Rank 2). KiCad reports the stack as holes_co_located, set to
 # warning in the .kicad_pro; a different-net overlap still fails as a short.
 (rule "HDI microvia stacked or staggered on a same-net buried via"
   (constraint hole_to_hole (min 0mm))
@@ -80,7 +80,7 @@
 # Laser and buried holes are separate drill operations in separate press cycles: the laser hole stops on its L2
 # capture pad and never meets the buried barrel, so the 0.09 copper clearance on L2 is what separates them. With
 # 0.25 / 0.10 and 0.33 / 0.15 lands that clearance already puts the walls 0.255 apart; 0.25 is that floor, not
-# the 0.30 mechanical-drill value (review 2026-10-14; confirm with NextPCB alongside the laser spacing question).
+# the 0.30 mechanical-drill value (review 2026-10-14; confirm with the fab alongside the laser spacing question).
 (rule "HDI laser hole to buried hole, different nets: L2 copper clearance governs"
   (constraint hole_to_hole (min 0.25mm))
   (condition "A.Net != B.Net && ((A.Via_Type == 'Micro' && B.Via_Type == 'Buried') || (A.Via_Type == 'Buried' && B.Via_Type == 'Micro'))"))
@@ -91,7 +91,7 @@
   (constraint track_width (min 0.100mm) (opt 0.105mm) (max 0.110mm))
   (condition "A.NetClass == 'RF'"))
 
-# Layer-use rules below are design intent, not fab limits: warnings, so the error list is what NextPCB rejects
+# Layer-use rules below are design intent, not fab limits: warnings, so the error list is what the fab rejects
 # or what breaks a net (owner, 2026-10-14).
 # L2 (In1.Cu) and L7 (In6.Cu) are solid GND reference planes: no tracks, GND zones only.
 (rule "In1 and In6: GND planes, no tracks"
@@ -121,7 +121,7 @@
   (constraint disallow track zone)
   (condition "(A.Layer == 'In2.Cu' || A.Layer == 'In5.Cu') && (A.NetName == '*SHUNT_SENSE_*' || A.NetName == '*/PA_DET*')"))
 
-# D122 (owner: "put all of the copper to copper stuff at a minimum"): one copper clearance, the NextPCB 0.09 minimum,
+# D122 (owner: "put all of the copper to copper stuff at a minimum"): one copper clearance, the fab 0.09 minimum,
 # for every net and item. Custom rules override net class clearances; the rules below it are the only exceptions
 # (RF CPWG gap, plated-hole copper).
 (rule "copper clearance 0.09 everywhere"
@@ -138,49 +138,49 @@
   (severity warning)
   (constraint disallow through_via))
 
-# NextPCB min mechanical drill 0.15 (boards <= 1.2 mm); the netclass via size applies (0.35 / 0.40). 0.15 in the
+# Fab min mechanical drill 0.15 (boards <= 1.2 mm); the netclass via size applies (0.35 / 0.40). 0.15 in the
 # 0.743 mm L2-L7 stack is AR 5.0:1. The 0.20 drill stays legal for the 0.40 power via.
 (rule "HDI buried via: mechanical hole 0.15 to 0.25"
   (constraint hole_size (min 0.15mm) (max 0.25mm))
   (condition "A.Via_Type == 'Buried'"))
 
-# NextPCB 0.30 hole to hole (12 mil, different nets) between plated pad holes (battery holes, motor wire
+# Fab 0.30 hole to hole (12 mil, different nets) between plated pad holes (battery holes, motor wire
 # anchors); the 0.40 copper rule below is the tighter one for most pairs.
 (rule "PTH pad holes 0.30 apart"
   (constraint hole_to_hole (min 0.30mm))
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.isPlated() && B.isPlated()"))
 
-# NextPCB 0.40 copper between pads with holes, different nets. Footprint vias (Heatsink pads, D21 below) are
+# Fab 0.40 copper between pads with holes, different nets. Footprint vias (Heatsink pads, D21 below) are
 # vias, not component holes, and keep the via clearances.
 (rule "PTH pads, copper 0.40 apart"
   (constraint clearance (min 0.40mm))
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Pad_Type == 'Through-hole' && A.Net != B.Net && A.Fabrication_Property != 'Heatsink pad' && B.Fabrication_Property != 'Heatsink pad'"))
 
 # D65 / D21: the Molex 53047 PicoBlade header fixes the 1.25 mm pitch; 0.90 rings (0.50 drill + 0.20 ring)
-# leave 0.35 mm copper between neighbouring holes (NextPCB 0.40 general value; the BetaFPV Matrix 1S 5IN1 II
-# ships the same 1.25 mm plated land). Scoped to MotorPad_PicoBlade pads (the four lands are far apart); NextPCB EQ item.
+# leave 0.35 mm copper between neighbouring holes (fab 0.40 general value; the BetaFPV Matrix 1S 5IN1 II
+# ships the same 1.25 mm plated land). Scoped to MotorPad_PicoBlade pads (the four lands are far apart); the fab EQ item.
 (rule "D65 plug-ready motor land: PicoBlade rings 0.35 apart"
   (constraint clearance (min 0.30mm))
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('*:MotorPad_PicoBlade*') && B.memberOfFootprint('*:MotorPad_PicoBlade*')"))
 
-# Component holes: 0.20 ring (NextPCB research 2026-10-07; the 3.5 mil page value does not separate vias).
+# Component holes: 0.20 ring (fab research 2026-10-07; the 3.5 mil page value does not separate vias).
 # Checked at 0.195: the PicoBlade motor pads measure 0.198 from footprint rounding (review 2026-10-14).
 (rule "PTH annular ring 0.20"
   (constraint annular_width (min 0.195mm))
   (condition "A.Type == 'Pad' && A.isPlated()"))
 
-# NextPCB 0.23 (9 mil) from a plated pad hole to a track. Via holes keep the 0.18 board minimum (7 mil).
+# Fab 0.23 (9 mil) from a plated pad hole to a track. Via holes keep the 0.18 board minimum (7 mil).
 (rule "PTH hole to copper 0.23"
   (constraint hole_clearance (min 0.23mm))
   (condition "A.Type == 'Pad' && A.isPlated()"))
 
-# Inner layers, plated pad holes: NextPCB publishes no inner-layer value; 0.30 kept (EQ).
+# Inner layers, plated pad holes: the fab publishes no inner-layer value; 0.30 kept (EQ).
 (rule "inner layers: PTH hole to copper 0.30"
   (layer inner)
   (constraint hole_clearance (min 0.30mm))
   (condition "A.Type == 'Pad' && A.isPlated()"))
 
-# NextPCB 0.40 minimum non-plated hole. The mounting holes are Edge.Cuts cut-outs, not pads.
+# Fab 0.40 minimum non-plated hole. The mounting holes are Edge.Cuts cut-outs, not pads.
 (rule "NPTH at least 0.40"
   (constraint hole_size (min 0.40mm))
   (condition "A.Type == 'Pad' && !A.isPlated()"))
@@ -211,7 +211,7 @@
 (rule "courtyards: touching allowed, overlap is an error"
   (constraint courtyard_clearance (min 0mm)))
 
-# Spec 8.1 / 8.4: NextPCB asks 0.25 between two 0402 (0.20 for 0201).
+# Spec 8.1 / 8.4: the fab asks 0.25 between two 0402 (0.20 for 0201).
 (rule "0402 to 0402: +0.05"
   (constraint courtyard_clearance (min 0.05mm))
   (condition "A.hasComponentClass('PASSIVE_0402') && B.hasComponentClass('PASSIVE_0402')"))
@@ -250,7 +250,7 @@
   (condition "A.hasComponentClass('MOTOR_PAD') && B.hasComponentClass('MOTOR_PAD')"))
 
 # D21 / spec 11: FET, battery, motor and user solder pads join their pours solid (no thermal relief): the
-# power path and the iron need the copper; reflow is profiled for it (NextPCB EQ).
+# power path and the iron need the copper; reflow is profiled for it (fab EQ).
 (rule "D21 fet_solid_pads"
   (constraint zone_connection solid)
   (condition "A.Type == 'Pad' && (A.hasComponentClass('POWER_FET') || A.hasComponentClass('SOLDER_PAD'))"))
@@ -258,7 +258,7 @@
 # Spec 8 / 11 and D6: every via that sits in a pad is filled with non-conductive epoxy and capped
 # (IPC-4761 type VII). The board setting fills and caps all vias (filling yes, capping yes), so no via
 # is ever left open in a pad. KiCad 10.0.6 cannot test a via inside a same-net pad, so there is no rule
-# for it; order the NextPCB via-in-pad option (spec 8.1) and keep the 0.35 / 0.20 via (0.40 / 0.20 in
+# for it; order the fab via-in-pad option (spec 8.1) and keep the 0.35 / 0.20 via (0.40 / 0.20 in
 # power arrays outside pads).
 
 # Spec 4.8 / 4.9: footprints with NC pads removed (RTC6705) or the NOR exposed pad removed are saved as
@@ -273,8 +273,8 @@
   (condition "A.NetName == '+5V_BST' || A.NetName == '+5V'"))
 
 # D21 / spec 8.3: through vias drawn inside a footprint land as PTH pads with the Heatsink fabrication property
-# (EFM8BB51 EP array) are 0.35/0.15 Type VII vias, not component holes: the via annular ring 0.09 (NextPCB
-# 3.5 mil) applies instead of the 0.20 PTH component-hole ring (LIBRARY.md item).
+# (EFM8BB51 EP array) are 0.35/0.15 Type VII vias, not component holes: the via annular ring 0.09 (fab
+# 3.5 mil) applies instead of the 0.20 PTH component-hole ring (footprint library item).
 (rule "D21 footprint_via_pads annular"
   (constraint annular_width (min 0.09mm))
   (condition "A.Type == 'Pad' && A.Fabrication_Property == 'Heatsink pad'"))
@@ -289,7 +289,7 @@
   (constraint hole_to_hole (min 0.20mm))
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Fabrication_Property == 'Heatsink pad' && B.Fabrication_Property == 'Heatsink pad' && A.Net == B.Net"))
 
-# Spec 4.7 / 8.1, only if the NextPCB EQ (O15) accepts 0.35 mm pitch: one ganged mask opening per side of
+# Spec 4.7 / 8.1, only if the fab EQ (O15) accepts 0.35 mm pitch: one ganged mask opening per side of
 # the ESP32-D0WD-V3 land, set as the footprint attribute 'allow soldermask bridges' on that footprint only
 # (P3). Not active until then.
 
@@ -400,7 +400,7 @@
 # D21 U14 via in pad: the SN74LVC1G3157 X2SON-6 (1.0 x 0.8) centre pads 2 (GND) and 5 (+3.3V) are 0.40 apart and
 # each carries a laser via. With 0.25 lands no spot in the pads keeps the 0.18 hole clearance to the corner pads
 # (tested 2026-10-15); with 0.20 lands it holds, and the pad copper around the via is the capture ring, so the
-# 0.075 ring is measured on the land alone. Owner, 2026-10-15. Confirm with NextPCB (8 mil capture pad).
+# 0.075 ring is measured on the land alone. Owner, 2026-10-15. Confirm with the fab (8 mil capture pad).
 (rule "D21 U14 via in pad: 0.20 land"
   (constraint via_diameter (min 0.20mm))
   (constraint annular_width (min 0.05mm))
