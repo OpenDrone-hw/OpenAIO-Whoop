@@ -37,6 +37,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import opendrone_tools  # noqa: E402,F401  (puts OpenDrone-Tools kicad/ on sys.path)
 import sch_build as sb  # noqa: E402
 
 FONT = '(effects (font (size 1.27 1.27)))'
@@ -334,7 +335,7 @@ def main():
     st = Steps()
     base = setup_project(os.path.abspath(a.hardware), out)
     board = base + ".kicad_pcb"
-    tool = [sys.executable, os.path.join(HERE, "sync_pcb.py"), board, "--quiet"]
+    tool = [sys.executable, os.path.join(opendrone_tools.KICAD, "sync_pcb.py"), board, "--quiet"]
 
     st.run("schematic build + KiCad re-save", lambda: (build_schematic(base), (True, "3 sheets"))[1])
 
