@@ -48,6 +48,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_spacing as cs  # noqa: E402
 import pcb_build as pb  # noqa: E402
+import opendrone_tools  # noqa: E402,F401  (puts OpenDrone-Tools kicad/ on sys.path)
 import sync_pcb  # noqa: E402  (fp-lib-table and text variable resolution)
 
 P = pb.P

@@ -127,10 +127,11 @@ kicad-cli sch export netlist --format kicadsexpr -o /tmp/OpenAIO-Whoop.net hardw
 Board scripts live in `hardware/tools/`; run them with `KPY`, KiCad closed for any that write:
 
 - Read-only checks: `check_rules.py`, `check_rule_behavior.py`, `check_board_setup.py`, `check_spacing.py`, `check_conventions.py --stage planned`, `loop_resistance.py`, `check_netlist.py` (compares the schematic with `bom_plan.json`, `sch_contract.json` and `research/PINMAP.md`).
-- Board edits after routing: `hdi_via_pass.py` (via spans), `gnd_stitch.py`, `pad_vias.py`, `track_widen.py`, `track_to_pour.py`, `inner_router.py`, `via_declutter.py`. DRC after each.
+- Board edits after routing, from the `kicad/` folder of [OpenDrone-Tools](https://github.com/OpenDrone-hw/OpenDrone-Tools), as `$KPY <OpenDrone-Tools>/kicad/<script>.py hardware/OpenAIO-Whoop.kicad_pcb [options]` (`--help` for options): `hdi_via_pass.py` (via spans), `gnd_stitch.py`, `pad_vias.py`, `track_widen.py`, `track_to_pour.py`, `inner_router.py`, `via_declutter.py`, `via_relocate.py`. DRC after each.
 - Stackup: `stackup.json` applied with `apply_stackup.py`.
 - Readbacks: `export_bom_plan.py` and `export_interfaces.py` write `hardware/bom_plan.json` and `hardware/sch_contract.json`. They are exports, not a BOM source.
-- Generators that predate the owner's edits: `sch_build.py`, `sch_root.py`, `sch_integrate.py`, `setup_board.py`, `floorplan.py` (inputs `floorplan.json`, `board_spec.json`), `sync_pcb.py`, `pcb_build.py`. They write schematic, board or rule files. Do not run them to overwrite the current files.
+- Generators that predate the owner's edits: `sch_root.py`, `sch_integrate.py`, `setup_board.py`, `floorplan.py` (inputs `floorplan.json`, `board_spec.json`), `pcb_build.py`, and `sch_build.py` / `sync_pcb.py` from `<OpenDrone-Tools>/kicad/`. They write schematic, board or rule files. Do not run them to overwrite the current files.
+- Board scripts that import `sch_build` or `sync_pcb` (`check_netlist.py`, `export_bom_plan.py`, `export_interfaces.py`, `floorplan.py`, `pipeline_selftest.py`, `sch_integrate.py`, `sch_root.py`) find OpenDrone-Tools through `hardware/tools/opendrone_tools.py`: `$OPENDRONE_TOOLS`, else `../../tools` from the repository root, as in the OpenDrone workspace.
 
 ## Rules
 

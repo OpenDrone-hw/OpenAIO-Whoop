@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import opendrone_tools  # noqa: F401  (puts OpenDrone-Tools kicad/ on sys.path)
 import sch_build as sb
 from sch_build import find, findall
 
