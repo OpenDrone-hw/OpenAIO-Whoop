@@ -44,7 +44,7 @@
    "reason": "unfitted 2-3 option (+5V): a stencil deposit 0.40 mm from pad 2 could bridge to PA_VCC in reflow (P4 critique round 2); the 2-3 rework is soldered by hand. A 2-3 variant would drop the paste from pad 1 instead"
   }
  ],
- "derived_from": "lib:R_0402_Selector_3Pad (spec hardware/tools/land_specs/R_0402_Selector_3Pad.json)",
+ "derived_from": "lib:R_0402_Selector_3Pad",
  "density": "IPC-7351C least (L), D109",
  "staged_from": "p2v3/v4/fpL/passives/land_specs/R_0402_Selector_3Pad_L.json"
 }

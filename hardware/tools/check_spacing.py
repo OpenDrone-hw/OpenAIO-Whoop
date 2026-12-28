@@ -249,7 +249,7 @@ def shape_points(fp, layer):
     return pts
 
 
-# --d70 (owner D70, 2026-10-09): filled+capped tented via pads (plated, drill <= VIA_DRILL_MAX: EP via fields,
+# --d70: filled+capped tented via pads (plated, drill <= VIA_DRILL_MAX: EP via fields,
 # test vias) may sit under the BODY of a part; only pads must clear them, which is copper clearance (DRC), not
 # the package body rule. With the flag they are left out of the package extents. Default off (unchanged).
 D70 = False

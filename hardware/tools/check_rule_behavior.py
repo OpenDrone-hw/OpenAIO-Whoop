@@ -23,7 +23,7 @@ def main():
     source = args.board.resolve()
     cli = os.environ.get("KICAD_CLI") or shutil.which("kicad-cli") or \
         "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
-    # 8-layer HDI 1+6+1 (D123): L2 In1 and L7 In6 GND planes, L3 In2 and L6 In5 signal,
+    # 8-layer HDI 1+6+1: L2 In1 and L7 In6 GND planes, L3 In2 and L6 In5 signal,
     # L4 In3 +BATT and L5 In4 regulated-rail planes.
     tests = [
         ("L2 track", "track", "GND", pcb.In1_Cu, False),
