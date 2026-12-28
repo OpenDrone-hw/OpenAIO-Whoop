@@ -2,7 +2,6 @@
 
 This map describes the fitted schematic. Package pin numbers include exposed pads.
 The KiCad netlist and the checked-in firmware targets are the implementation sources.
-`hardware/tools/check_netlist.py` compares every RP2354A and ESP32 pin below.
 
 ## 1. Firmware interfaces
 
@@ -172,7 +171,7 @@ ESC1 local nets; the same pins apply to U7, U8 and U9.
 Bluejay BB51 layout A senses phase X on the BEMF_X comparator input while it
 drives X_PWM / X_COM (P1.2 Bp, P1.4 Cp, P0.1 Bm, P0.2 Cm). The half-bridge on
 X_PWM must therefore sit on the phase node that the BEMF_X series resistor
-taps. `check_netlist.py` rule N7 checks this per ESC; the shared ESC sheet labels R14's
+taps. The shared ESC sheet labels R14's
 comparator net BEMF_C and R15's BEMF_B accordingly. Motor pads J4 pins 1/2/3 are
 PHASE_C/B/A.
 

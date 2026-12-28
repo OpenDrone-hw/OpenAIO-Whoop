@@ -98,12 +98,10 @@ GPIO29 (`SBUS`) has no pad. Full RP2354A and ESP32 pin tables: [research/PINMAP.
 
 | | |
 |---|---|
-| Maintainer | OpenDrone-hw |
 | KiCad project | `hardware/OpenAIO-Whoop.kicad_pro` |
 | Root schematic | `hardware/OpenAIO-Whoop.kicad_sch` plus `power`, `esc_channel` (x4), `rp2350a`, `imu`, `blackbox`, `osd`, `rx_esp32_sx1281`, `vtx`, `led`, `pads` |
-| Board | `hardware/OpenAIO-Whoop.kicad_pcb`, 8 layers, HDI 1+6+1, 0.997 mm |
-| Design rules | `hardware/OpenAIO-Whoop.kicad_dru`, canonical block plus HDI via, layer-use, RF, antenna, USB and plated-hole rules |
-| Board setup | 8 layers, 0.09 mm clearance and track, microvia 0.25 on 0.10 drill, buried via 0.33 on 0.15 drill, annular 0.075 mm |
+| Board | `hardware/OpenAIO-Whoop.kicad_pcb` |
+| Design rules | `hardware/OpenAIO-Whoop.kicad_dru`, the template rules plus HDI via, layer-use, RF, antenna, USB and plated-hole rules |
 
 ## Parts and datasheets
 
@@ -126,11 +124,10 @@ kicad-cli sch export netlist --format kicadsexpr -o /tmp/OpenAIO-Whoop.net hardw
 
 Board scripts live in `hardware/tools/`; run them with `KPY`, KiCad closed for any that write:
 
-- Read-only checks: `check_rules.py`, `check_rule_behavior.py`, `check_board_setup.py`, `check_spacing.py`, `check_conventions.py --stage planned`, `loop_resistance.py`, `check_netlist.py` (compares the schematic with `bom_plan.json`, `sch_contract.json` and `research/PINMAP.md`).
+- Read-only checks: `check_rules.py`, `check_rule_behavior.py`, `check_spacing.py`, `loop_resistance.py`.
 - Board edits after routing: `hdi_via_pass.py` (via spans), `gnd_stitch.py`, `pad_vias.py`, `track_widen.py`, `track_to_pour.py`, `inner_router.py`, `via_declutter.py`. DRC after each.
+- Also there: `sync_pcb.py` (board from the schematic, with `sch_build.py`), `freeroute.py` (with `pcb_build.py`), `via_relocate.py`.
 - Stackup: `stackup.json` applied with `apply_stackup.py`.
-- Readbacks: `export_bom_plan.py` and `export_interfaces.py` write `hardware/bom_plan.json` and `hardware/sch_contract.json`. They are exports, not a BOM source.
-- Generators that predate the owner's edits: `sch_build.py`, `sch_root.py`, `sch_integrate.py`, `setup_board.py`, `floorplan.py` (inputs `floorplan.json`, `board_spec.json`), `sync_pcb.py`, `pcb_build.py`. They write schematic, board or rule files. Do not run them to overwrite the current files.
 
 ## Rules
 
@@ -138,11 +135,4 @@ The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CO
 
 ## Revisions
 
-| Rev | Date | Change |
-|---|---|---|
-| none | 2026-10-16 | No release tag. Current state: complete schematic, routed 8-layer HDI board. |
-
-## By task
-
-- Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenAIO-Whoop.kicad_pcb --outdir images`, KiCad closed, submodule initialised.
-- Check lineup conventions: `$KPY hardware/tools/check_conventions.py --stage planned`.
+No release yet.

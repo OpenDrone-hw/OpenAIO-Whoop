@@ -36,7 +36,7 @@ placement a `ref_offset`; the numeric part of every reference in that file is
 offset per placement (R1 -> R101, R201, ...), and offsets add up through
 nested sheets. `ref_offset` may also be a {prefix: n} dict ("*" = every other
 prefix) when the instances follow a per-prefix stride, e.g. ESC2 =
-{"U": 1, "Q": 3, "R": 7, "C": 6, "TP": 2} (hardware/sch_contract.json). Power and flag symbols are numbered automatically (#PWR01..,
+{"U": 1, "Q": 3, "R": 7, "C": 6, "TP": 2}. Power and flag symbols are numbered automatically (#PWR01..,
 #FLG01..). Multi-unit parts: place each unit with the same ref and `unit=n`.
 
 Readability helpers: connect_group() joins same-side pins (VDD/VDDA, VSS)
@@ -47,7 +47,7 @@ pin end. Symbol fields come from the library and are overridden by `fields=`
 Coordinates are mm, schematic axes (+y down). Keep everything on the 1.27 mm
 grid: symbol pins in KiCad libraries are on it, and a connection only exists
 where two points coincide exactly. Pin geometry is checked for all four
-rotations x mirror none/x/y (pipeline_selftest.py).
+rotations x mirror none/x/y.
 
 Also here: erc(), export_netlist(), read_netlist() (used by sync_pcb.py),
 symbols_from_schematic() / write_symbol_lib() to seed a project library from

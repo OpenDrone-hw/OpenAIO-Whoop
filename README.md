@@ -45,13 +45,11 @@ Analog is the reason this board is separate rather than a variant. A 1S whoop is
 
 Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md). Pin map: [research/PINMAP.md](research/PINMAP.md). Firmware: [Betaflight target](firmware/betaflight/README.md), [ExpressLRS binding](firmware/expresslrs/README.md).
 
-Open `hardware/OpenAIO-Whoop.kicad_pro` in KiCad 10 and keep the hardware folder together. The images above are renders of the routed board; this is not a manufacturing release.
+Open `hardware/OpenAIO-Whoop.kicad_pro` in KiCad 10 and keep the hardware folder together.
 
-## Constraints
+## Good to know
 
-- 25.5 x 25.5 mm mounting pattern, shared with OpenAIO.
-- 1S only. 2S and above is OpenAIO.
-- Motor plugs, USB, battery pads and camera plug follow the BetaFPV Matrix 1S 5IN1 II positions, so leads and cables reach as on that board.
+- Motor plugs, USB, battery pads and camera plug follow the BetaFPV Matrix 1S 5IN1 II positions, so leads and cables reach as on that board, the class reference.
 - FC section follows the [OpenFC Lite 20x20](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini) RP2354A design; receiver follows [OpenRX-Lite-UFL](https://github.com/OpenDrone-hw/OpenRX-Lite-UFL) (SX1281) on an ESP32-PICO-V3 that talks CRSF to the FC and also controls the VTX.
 - Passives 0201 and up.
 - No battery protection on the board: no reverse-polarity protection, no TVS, no low-cell cutoff.
@@ -65,13 +63,6 @@ Open `hardware/OpenAIO-Whoop.kicad_pro` in KiCad 10 and keep the hardware folder
 | Pit mode | Does not drop PA_EN and does not stop SPI activity (see firmware/expresslrs/README.md) |
 | HD hold-off | RP2354A GPIO19 (`HD_EN`) high permits analog VTX power, low switches it off; fixed HD builds set `pinio_config = 1,1,1,1` |
 
-## Prior art
-
-- [OpenFC Lite 20x20](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini) and [OpenRX-Lite-UFL](https://github.com/OpenDrone-hw/OpenRX-Lite-UFL): the FC and RX stages this board follows.
-- [OpenAIO](https://github.com/OpenDrone-hw/OpenAIO): the 3S to 6S board on the same mounting pattern.
-- [OpenVTX](https://github.com/OpenDrone-hw/OpenVTX): the line's RTC6705 analog VTX.
-- BetaFPV Matrix 1S 5IN1 II: the class reference.
-
 ## In the line
 
 What pairs with what, and what is available:
@@ -79,7 +70,7 @@ What pairs with what, and what is available:
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). KiCad files cannot be merged, so say what you intend to change before you do, on [Discord](https://discord.gg/v3sWmTcx3R).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Clone with the shared library:
 
@@ -89,8 +80,6 @@ git submodule update --init      # after a plain git clone
 ```
 
 Catalogue 3D models resolve through the project text variable `OPENDRONE_LIB` (`${KIPRJMOD}/KiCad-Library`), so without the submodule the 3D view shows bare pads.
-
-A repository holds design files only. Sourcing (suppliers, prices, quotes, RFQs, contacts) is handled by Incutec and never lives in OpenDrone repositories.
 
 ## License
 
