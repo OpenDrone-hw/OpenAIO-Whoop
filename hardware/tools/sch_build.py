@@ -46,8 +46,7 @@ pin end. Symbol fields come from the library and are overridden by `fields=`
 
 Coordinates are mm, schematic axes (+y down). Keep everything on the 1.27 mm
 grid: symbol pins in KiCad libraries are on it, and a connection only exists
-where two points coincide exactly. Pin geometry is checked for all four
-rotations x mirror none/x/y.
+where two points coincide exactly.
 
 Also here: erc(), export_netlist(), read_netlist() (used by sync_pcb.py),
 symbols_from_schematic() / write_symbol_lib() to seed a project library from

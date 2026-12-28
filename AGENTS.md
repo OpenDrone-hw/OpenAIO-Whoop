@@ -126,7 +126,8 @@ Board scripts live in `hardware/tools/`; run them with `KPY`, KiCad closed for a
 
 - Read-only checks: `check_rules.py`, `check_rule_behavior.py`, `check_spacing.py`, `loop_resistance.py`.
 - Board edits after routing: `hdi_via_pass.py` (via spans), `gnd_stitch.py`, `pad_vias.py`, `track_widen.py`, `track_to_pour.py`, `inner_router.py`, `via_declutter.py`. DRC after each.
-- Also there: `sync_pcb.py` (board from the schematic, with `sch_build.py`), `freeroute.py` (with `pcb_build.py`), `via_relocate.py`.
+- Also there: `sync_pcb.py` (board from the schematic, with `sch_build.py`), `freeroute.py` (with `pcb_build.py`), `via_relocate.py`. They write schematic or board files. Do not run them to overwrite the current files.
+- `land_specs/`: where the dimensions of the footprints come from; the board and footprint files name them.
 - Stackup: `stackup.json` applied with `apply_stackup.py`.
 
 ## Rules
