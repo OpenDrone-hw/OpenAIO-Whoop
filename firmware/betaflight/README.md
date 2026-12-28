@@ -4,8 +4,8 @@ This target uses the fitted BMI270 and onboard analog video by default. It
 includes HD DisplayPort support for the external UART0 pads. It is compiled
 against Betaflight **2026.6.2**, commit
 `e0b7bb01b17b21351057e9ead2d1ab39dd44fa16`, with that commit's Pico SDK.
-The target is not registered in the upstream config repository; `FOSS` is the
-manufacturer identifier until an identifier is registered.
+The target is not registered in the upstream config repository and uses the
+manufacturer identifier `FOSS`.
 
 | Resource | Configuration |
 | --- | --- |
