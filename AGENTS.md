@@ -136,4 +136,4 @@ The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CO
 
 ## Revisions
 
-No release yet.
+Per revision, with what changed: [releases](https://github.com/OpenDrone-hw/OpenAIO-Whoop/releases).
